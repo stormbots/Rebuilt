@@ -199,8 +199,8 @@ public class Shooter {
   public Command displayShotMedium() {
     Supplier<TargetingSystem.ShooterState> targets = ()-> new TargetingSystem.ShooterState(
       Degrees.of(-180.0),
-      Degrees.of(21),
-      2295
+      Degrees.of(13),
+      2100
       );
     return Commands.parallel(
       flywheel.setRPM(targets),
@@ -212,8 +212,8 @@ public class Shooter {
   public Command displayShotFar() {
     Supplier<TargetingSystem.ShooterState> targets = ()-> new TargetingSystem.ShooterState(
       Degrees.of(-180.0),
-      Degrees.of(23),
-      2470
+      Degrees.of(21),
+      2295
       );
     return Commands.parallel(
       flywheel.setRPM(targets),

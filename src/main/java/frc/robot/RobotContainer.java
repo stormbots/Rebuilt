@@ -174,63 +174,63 @@ public class RobotContainer {
 
 
   private void configureDriverBindings() {
-    swerve.setDefaultCommand(swerve.setPrimaryInputs(
-      ()->-driver.getLeftY()*2.0,
-      ()->-driver.getLeftX()*2.0,
-      ()->-driver.getRightX()*2.0
-    ));
+    // swerve.setDefaultCommand(swerve.setPrimaryInputs(
+    //   ()->-driver.getLeftY()*2.0,
+    //   ()->-driver.getLeftX()*2.0,
+    //   ()->-driver.getRightX()*2.0
+    // ));
 
-    driver.start().onTrue(
-      Commands.sequence(
-      questnav.wantToTrackCommand(false),
-      swerve.zeroGyro()
-      )
-    );
+    // driver.start().onTrue(
+    //   Commands.sequence(
+    //   questnav.wantToTrackCommand(false),
+    //   swerve.zeroGyro()
+    //   )
+    // );
 
-    driver.povLeft().onTrue(
-      Commands.sequence(
-        questnav.setQuestPoseCommand(
-          ()->swerve.getSwervePose()
-        ),
-        new WaitCommand(0.3),
-        questnav.wantToTrackCommand(true)
-      )
-    );
+    // driver.povLeft().onTrue(
+    //   Commands.sequence(
+    //     questnav.setQuestPoseCommand(
+    //       ()->swerve.getSwervePose()
+    //     ),
+    //     new WaitCommand(0.3),
+    //     questnav.wantToTrackCommand(true)
+    //   )
+    // );
      
-    driver.rightTrigger()
-      .whileTrue(swerve.turnToHeading(()->new Rotation2d(Degrees.of(-90)))
-    );
-    driver.leftTrigger()
-      .whileTrue(swerve.turnToHeading(()->new Rotation2d(Degrees.of(90)))
-    );
+    // driver.rightTrigger()
+    //   .whileTrue(swerve.turnToHeading(()->new Rotation2d(Degrees.of(-90)))
+    // );
+    // driver.leftTrigger()
+    //   .whileTrue(swerve.turnToHeading(()->new Rotation2d(Degrees.of(90)))
+    // );
 
-    driver.leftBumper().whileTrue(
-      swerve.setPrimaryInputs(
-      ()->-driver.getLeftY()/3.0,
-      ()->-driver.getLeftX()/3.0,
-      ()->-driver.getRightX()/3.0
-      )
-    );
+    // driver.leftBumper().whileTrue(
+    //   swerve.setPrimaryInputs(
+    //   ()->-driver.getLeftY()/3.0,
+    //   ()->-driver.getLeftX()/3.0,
+    //   ()->-driver.getRightX()/3.0
+    //   )
+    // );
 
-    driver.b().whileTrue(
-      operatorDrive()
-    )
-    .onTrue(
-      Commands.sequence(
-        controllerRumble().withTimeout(0.5),
-        new WaitCommand(1.5),
-        controllerNoRumble().withTimeout(0.2)
-      ));
+    // driver.b().whileTrue(
+    //   operatorDrive()
+    // )
+    // .onTrue(
+    //   Commands.sequence(
+    //     controllerRumble().withTimeout(0.5),
+    //     new WaitCommand(1.5),
+    //     controllerNoRumble().withTimeout(0.2)
+    //   ));
 
-    driver.a().whileTrue(swerve.turnToHeading(()->new Rotation2d())); // face swerve away from driver
+    // driver.a().whileTrue(swerve.turnToHeading(()->new Rotation2d())); // face swerve away from driver
 
-    driver.x() // extend intake
-    .whileTrue(intake.intake())
-    .whileFalse(intake.up());
+    // driver.x() // extend intake
+    // .whileTrue(intake.intake())
+    // .whileFalse(intake.up());
 
-    driver.y().whileTrue(intake.eject()); //intake eject
+    // driver.y().whileTrue(intake.eject()); //intake eject
 
-    driver.povUp().whileTrue(shooter.testHome());
+    // driver.povUp().whileTrue(shooter.testHome());
   }
 
 
@@ -238,55 +238,55 @@ public class RobotContainer {
 
     //Allow the operator to panic disable the turret using the start button, or hold it properly
     //When disabled, turret will attempt to stay at 180 degrees (backward) and report being on target
-    operator.start().debounce(0.5)
-    .or(operator.start().multiPress(4, 0.5))
-    .onTrue(shooter.toggleTurretEnable())
-    //Notify the driver with the rumbles
-    .onTrue(Commands.sequence(
-      opRumble(0.2),
-      Commands.waitSeconds(0.1),
-      opRumble(0.2),
-      Commands.waitSeconds(0.1),
-      opRumble(0.2)
-    ));
+    // operator.start().debounce(0.5)
+    // .or(operator.start().multiPress(4, 0.5))
+    // .onTrue(shooter.toggleTurretEnable())
+    // //Notify the driver with the rumbles
+    // .onTrue(Commands.sequence(
+    //   opRumble(0.2),
+    //   Commands.waitSeconds(0.1),
+    //   opRumble(0.2),
+    //   Commands.waitSeconds(0.1),
+    //   opRumble(0.2)
+    // ));
 
     //TODO: Figure out  the button for "ShootNoTurret"
     //This will point the drive train at the target, allowing normal firing operations to work as intended
-    operator.x().whileTrue(shooter.aimWithDrivebaseForStationaryTurret(true));
+    //operator.x().whileTrue(shooter.aimWithDrivebaseForStationaryTurret(true));
 
-    operator.rightTrigger()
-    .whileTrue(shootHub())
-    .whileTrue(wled.signals.automaticShot().repeatedly());
-    ;
+    // operator.rightTrigger()
+    // .whileTrue(shootHub())
+    // .whileTrue(wled.signals.automaticShot().repeatedly());
+    // ;
 
-    operator.rightBumper()
-    .whileTrue(intake.intake())
-    .whileFalse(intake.up())
-    // .whileTrue(wled.signals.manualShot().repeatedly());
-    ;
+    // operator.rightBumper()
+    // .whileTrue(intake.intake())
+    // .whileFalse(intake.up())
+    // // .whileTrue(wled.signals.manualShot().repeatedly());
+    // ;
 
-    operator.povLeft()
-    .whileTrue(shooter.shootWithDashboardValues())
-    .whileTrue(Commands.waitSeconds(1).andThen(spindexer.feedToShooter()))
-    ;
+    // operator.povLeft()
+    // .whileTrue(shooter.shootWithDashboardValues())
+    // .whileTrue(Commands.waitSeconds(1).andThen(spindexer.feedToShooter()))
+    // ;
 
-    operator.leftTrigger()
-    .whileTrue(pass())
-    .whileTrue(wled.signals.automaticShot().repeatedly());
-    ;
+    // operator.leftTrigger()
+    // .whileTrue(pass())
+    // .whileTrue(wled.signals.automaticShot().repeatedly());
+    // ;
 
     //Simple Climber Lineup
-    operator.leftBumper()
-    .whileTrue(fixedPass())
-    .whileTrue(wled.signals.manualShot().repeatedly());
-    ;
+    // operator.leftBumper()
+    // .whileTrue(fixedPass())
+    // .whileTrue(wled.signals.manualShot().repeatedly());
+    // ;
 
-    operator.povUp()
-    .whileTrue(spindexer.unclog());
+    // operator.povUp()
+    // .whileTrue(spindexer.unclog());
 
-    operator.povDown()
-    .onTrue(climber.stow())
-    .onTrue(intake.stow());
+    // operator.povDown()
+    // .onTrue(climber.stow())
+    // .onTrue(intake.stow());
 
     operator.b().whileTrue(new ParallelCommandGroup(shooter.displayShotMedium(), spindexer.feedToShooter()));
     //.whileTrue(climber.prepareForClimbL1())

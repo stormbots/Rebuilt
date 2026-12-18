@@ -46,7 +46,7 @@ import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
 
 public class Swerve extends SubsystemBase {
 
-  final double maximumSpeed = 5.0;
+  final double maximumSpeed = 0.5;
   public SwerveDrive swerveDrive;
   Field2d odometryField = new Field2d();
   private boolean isOnTargetAngle = true;
